@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace FastFood.Controllers;
 
 [Authorize]
-public class OrdersController(ApplicationDbContext context) : Controller
+public class OrdersController(ApplicationDbContext context, ILogger<OrdersController> logger) : Controller
 {
     public async Task<IActionResult> Index()
     {
@@ -38,8 +38,19 @@ public class OrdersController(ApplicationDbContext context) : Controller
             return View(await context.FoodItems.AsNoTracking().Where(f => f.IsAvailable).OrderBy(f => f.Name).ToListAsync());
         }
         var order = new Order { UserId = User.FindFirstValue(ClaimTypes.NameIdentifier)!, Items = new List<OrderItem> { new() { FoodItemId = food.Id, Quantity = quantity, UnitPrice = food.Price } } };
-        context.Orders.Add(order);
-        await context.SaveChangesAsync();
+        await using var transaction = await context.Database.BeginTransactionAsync();
+        try
+        {
+            context.Orders.Add(order);
+            await context.SaveChangesAsync();
+            await transaction.CommitAsync();
+        }
+        catch (Exception ex)
+        {
+            await transaction.RollbackAsync();
+            logger.LogError(ex, "Failed to create order for user {UserId}", order.UserId);
+            throw;
+        }
         return RedirectToAction(nameof(Index));
     }
 
@@ -53,8 +64,19 @@ public class OrdersController(ApplicationDbContext context) : Controller
         var order = await context.Orders.FindAsync(id);
         if (order is null) return NotFound();
 
-        order.Status = status;
-        await context.SaveChangesAsync();
+        await using var transaction = await context.Database.BeginTransactionAsync();
+        try
+        {
+            order.Status = status;
+            await context.SaveChangesAsync();
+            await transaction.CommitAsync();
+        }
+        catch (Exception ex)
+        {
+            await transaction.RollbackAsync();
+            logger.LogError(ex, "Failed to update status for order {OrderId}", id);
+            throw;
+        }
         return RedirectToAction(nameof(Index));
     }
 }

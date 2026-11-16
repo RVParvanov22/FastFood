@@ -4,8 +4,19 @@ using FastFood.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using QuestPDF.Infrastructure;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+
+Directory.CreateDirectory(Path.Combine(builder.Environment.ContentRootPath, "logs"));
+Log.Logger = new LoggerConfiguration()
+    .ReadFrom.Configuration(builder.Configuration)
+    .Enrich.FromLogContext()
+    .WriteTo.Console()
+    .WriteTo.File(Path.Combine(builder.Environment.ContentRootPath, "logs", "fastfood-.log"),
+        rollingInterval: RollingInterval.Day, retainedFileCountLimit: 14)
+    .CreateLogger();
+builder.Host.UseSerilog();
 
 QuestPDF.Settings.License = LicenseType.Community;
 
@@ -73,9 +84,13 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
+{
+    app.UseExceptionHandler("/Error/500");
+    app.UseStatusCodePagesWithReExecute("/Error/{0}");
+}
+
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
 
