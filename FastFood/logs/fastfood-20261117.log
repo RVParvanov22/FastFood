@@ -1,0 +1,535 @@
+2026-11-17 12:15:59.578 +02:00 [INF] Executed DbCommand (84ms) [Parameters=[@categoryName='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "FoodCategories" AS f
+    WHERE f."Name" = @categoryName)
+2026-11-17 12:15:59.694 +02:00 [INF] Executed DbCommand (4ms) [Parameters=[@categoryName='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "FoodCategories" AS f
+    WHERE f."Name" = @categoryName)
+2026-11-17 12:15:59.696 +02:00 [INF] Executed DbCommand (1ms) [Parameters=[@categoryName='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "FoodCategories" AS f
+    WHERE f."Name" = @categoryName)
+2026-11-17 12:15:59.697 +02:00 [INF] Executed DbCommand (1ms) [Parameters=[@categoryName='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "FoodCategories" AS f
+    WHERE f."Name" = @categoryName)
+2026-11-17 12:15:59.698 +02:00 [INF] Executed DbCommand (1ms) [Parameters=[@categoryName='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "FoodCategories" AS f
+    WHERE f."Name" = @categoryName)
+2026-11-17 12:15:59.720 +02:00 [INF] User profile is available. Using '/Users/rumenp/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-11-17 12:15:59.774 +02:00 [INF] Executed DbCommand (3ms) [Parameters=[@normalizedName='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @normalizedName
+LIMIT 1
+2026-11-17 12:15:59.820 +02:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedName='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @normalizedName
+LIMIT 1
+2026-11-17 12:15:59.828 +02:00 [INF] Executed DbCommand (2ms) [Parameters=[@normalizedEmail='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."ConcurrencyStamp", a."Email", a."EmailConfirmed", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."ProfileImagePath", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @normalizedEmail
+LIMIT 2
+2026-11-17 12:15:59.862 +02:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedRoleName='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @normalizedRoleName
+LIMIT 2
+2026-11-17 12:15:59.887 +02:00 [INF] Executed DbCommand (3ms) [Parameters=[@p='?', @p0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."UserId", a."RoleId"
+FROM "AspNetUserRoles" AS a
+WHERE a."UserId" = @p AND a."RoleId" = @p0
+LIMIT 1
+2026-11-17 12:16:00.008 +02:00 [INF] Now listening on: http://localhost:5027
+2026-11-17 12:16:00.009 +02:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-17 12:16:00.009 +02:00 [INF] Hosting environment: Development
+2026-11-17 12:16:00.009 +02:00 [INF] Content root path: /Users/rumenp/RiderProjects/claas/FastFood/FastFood
+2026-11-17 12:16:02.213 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/ - null null
+2026-11-17 12:16:02.220 +02:00 [WRN] Failed to determine the https port for redirect.
+2026-11-17 12:16:02.356 +02:00 [INF] Executed DbCommand (8ms) [Parameters=[@p='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."ConcurrencyStamp", a."Email", a."EmailConfirmed", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."ProfileImagePath", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."Id" = @p
+LIMIT 1
+2026-11-17 12:16:02.433 +02:00 [INF] Executed DbCommand (4ms) [Parameters=[@user_Id='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ClaimType", a."ClaimValue", a."UserId"
+FROM "AspNetUserClaims" AS a
+WHERE a."UserId" = @user_Id
+2026-11-17 12:16:02.464 +02:00 [INF] Executed DbCommand (4ms) [Parameters=[@userId='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a0."Name"
+FROM "AspNetUserRoles" AS a
+INNER JOIN "AspNetRoles" AS a0 ON a."RoleId" = a0."Id"
+WHERE a."UserId" = @userId
+2026-11-17 12:16:02.468 +02:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedName='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @normalizedName
+LIMIT 1
+2026-11-17 12:16:02.478 +02:00 [INF] Executed DbCommand (3ms) [Parameters=[@role_Id='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."ClaimType", a."ClaimValue"
+FROM "AspNetRoleClaims" AS a
+WHERE a."RoleId" = @role_Id
+2026-11-17 12:16:02.491 +02:00 [INF] Executing endpoint 'FastFood.Controllers.HomeController.Index (FastFood)'
+2026-11-17 12:16:02.498 +02:00 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller FastFood.Controllers.HomeController (FastFood).
+2026-11-17 12:16:02.507 +02:00 [INF] Executing action method FastFood.Controllers.HomeController.Index (FastFood) - Validation state: "Valid"
+2026-11-17 12:16:02.513 +02:00 [INF] Executed action method FastFood.Controllers.HomeController.Index (FastFood), returned result Microsoft.AspNetCore.Mvc.ViewResult in 0.5058ms.
+2026-11-17 12:16:02.523 +02:00 [INF] Executing ViewResult, running view Index.
+2026-11-17 12:16:02.761 +02:00 [INF] Executed ViewResult - view Index executed in 238.2452ms.
+2026-11-17 12:16:02.761 +02:00 [INF] Executed action FastFood.Controllers.HomeController.Index (FastFood) in 262.5992ms
+2026-11-17 12:16:02.762 +02:00 [INF] Executed endpoint 'FastFood.Controllers.HomeController.Index (FastFood)'
+2026-11-17 12:16:02.774 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/ - 200 null text/html; charset=utf-8 563.1428ms
+2026-11-17 12:16:02.831 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/css/bootstrap.min.css - null null
+2026-11-17 12:16:02.840 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/css/site.css?v=rB7hiNDooslS2WbMEo6xPb2U4dRE1iUF-q6CR49ZBHU - null null
+2026-11-17 12:16:02.840 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/FastFood.styles.css?v=dVvkF3wWEKRqSfyur-3945XRA67YDuR2J4JiSH1jMJE - null null
+2026-11-17 12:16:02.845 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/jquery/dist/jquery.min.js - null null
+2026-11-17 12:16:02.856 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-11-17 12:16:02.859 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:02.860 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:02.860 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:02.859 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:02.861 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:02.864 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/js/site.js?v=y_Ngd8W21UpuCUhEqGbUKDEqFnNfTjAfb24GhJJGUyM - null null
+2026-11-17 12:16:02.894 +02:00 [INF] Sending file. Request path: 'FastFood.styles.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/a5nbwxr6eq-{0}-xppds392xq-xppds392xq.gz'
+2026-11-17 12:16:02.895 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:02.897 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/FastFood.styles.css?v=dVvkF3wWEKRqSfyur-3945XRA67YDuR2J4JiSH1jMJE - 200 1093 text/css 57.2448ms
+2026-11-17 12:16:02.898 +02:00 [INF] Sending file. Request path: 'lib/jquery/dist/jquery.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/0eodddapis-{0}-o1o13a6vjx-o1o13a6vjx.gz'
+2026-11-17 12:16:02.898 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/ldpzc7vd7w-{0}-wfzlkdxyxw-wfzlkdxyxw.gz'
+2026-11-17 12:16:02.923 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:02.923 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:02.924 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/css/site.css?v=rB7hiNDooslS2WbMEo6xPb2U4dRE1iUF-q6CR49ZBHU - 200 4906 text/css 84.0685ms
+2026-11-17 12:16:02.923 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/jquery/dist/jquery.min.js - 200 87576 text/javascript 77.7058ms
+2026-11-17 12:16:02.938 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:02.943 +02:00 [INF] Sending file. Request path: 'js/site.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/vtk48u8wjh-{0}-fr7q2aak1r-fr7q2aak1r.gz'
+2026-11-17 12:16:02.943 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:02.946 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/js/site.js?v=y_Ngd8W21UpuCUhEqGbUKDEqFnNfTjAfb24GhJJGUyM - 200 260 text/javascript 81.2395ms
+2026-11-17 12:16:02.957 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/7d1700s615-{0}-493y06b0oq-493y06b0oq.gz'
+2026-11-17 12:16:02.957 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/css/bootstrap.min.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/whbfcacyek-{0}-46ein0sx1k-46ein0sx1k.gz'
+2026-11-17 12:16:02.961 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:02.962 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:02.962 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 80764 text/javascript 106.626ms
+2026-11-17 12:16:02.962 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/css/bootstrap.min.css - 200 232871 text/css 130.8694ms
+2026-11-17 12:16:03.781 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/apple-touch-icon-precomposed.png - null null
+2026-11-17 12:16:03.786 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/apple-touch-icon-precomposed.png - null null
+2026-11-17 12:16:03.788 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/apple-touch-icon.png - null null
+2026-11-17 12:16:03.789 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/favicon.ico - null null
+2026-11-17 12:16:03.792 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:03.794 +02:00 [INF] Sending file. Request path: 'favicon.ico'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/uo6710bf4f-{0}-61n19gt1b8-61n19gt1b8.gz'
+2026-11-17 12:16:03.794 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:03.795 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/favicon.ico - 200 5463 image/x-icon 6.2228ms
+2026-11-17 12:16:03.826 +02:00 [INF] Executing endpoint 'FastFood.Controllers.ErrorController.NotFoundPage (FastFood)'
+2026-11-17 12:16:03.827 +02:00 [INF] Executing endpoint 'FastFood.Controllers.ErrorController.NotFoundPage (FastFood)'
+2026-11-17 12:16:03.827 +02:00 [INF] Executing endpoint 'FastFood.Controllers.ErrorController.NotFoundPage (FastFood)'
+2026-11-17 12:16:03.829 +02:00 [INF] Route matched with {action = "NotFoundPage", controller = "Error"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult NotFoundPage() on controller FastFood.Controllers.ErrorController (FastFood).
+2026-11-17 12:16:03.829 +02:00 [INF] Route matched with {action = "NotFoundPage", controller = "Error"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult NotFoundPage() on controller FastFood.Controllers.ErrorController (FastFood).
+2026-11-17 12:16:03.829 +02:00 [INF] Route matched with {action = "NotFoundPage", controller = "Error"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult NotFoundPage() on controller FastFood.Controllers.ErrorController (FastFood).
+2026-11-17 12:16:03.831 +02:00 [INF] Executing action method FastFood.Controllers.ErrorController.NotFoundPage (FastFood) - Validation state: "Valid"
+2026-11-17 12:16:03.831 +02:00 [INF] Executing action method FastFood.Controllers.ErrorController.NotFoundPage (FastFood) - Validation state: "Valid"
+2026-11-17 12:16:03.832 +02:00 [INF] Executing action method FastFood.Controllers.ErrorController.NotFoundPage (FastFood) - Validation state: "Valid"
+2026-11-17 12:16:03.832 +02:00 [INF] Executed action method FastFood.Controllers.ErrorController.NotFoundPage (FastFood), returned result Microsoft.AspNetCore.Mvc.ViewResult in 0.1816ms.
+2026-11-17 12:16:03.832 +02:00 [INF] Executed action method FastFood.Controllers.ErrorController.NotFoundPage (FastFood), returned result Microsoft.AspNetCore.Mvc.ViewResult in 0.0105ms.
+2026-11-17 12:16:03.832 +02:00 [INF] Executed action method FastFood.Controllers.ErrorController.NotFoundPage (FastFood), returned result Microsoft.AspNetCore.Mvc.ViewResult in 0.4325ms.
+2026-11-17 12:16:03.834 +02:00 [INF] Executing ViewResult, running view NotFound.
+2026-11-17 12:16:03.834 +02:00 [INF] Executing ViewResult, running view NotFound.
+2026-11-17 12:16:03.834 +02:00 [INF] Executing ViewResult, running view NotFound.
+2026-11-17 12:16:03.851 +02:00 [INF] Executed ViewResult - view NotFound executed in 18.571ms.
+2026-11-17 12:16:03.851 +02:00 [INF] Executed ViewResult - view NotFound executed in 18.178ms.
+2026-11-17 12:16:03.853 +02:00 [INF] Executed action FastFood.Controllers.ErrorController.NotFoundPage (FastFood) in 22.6465ms
+2026-11-17 12:16:03.853 +02:00 [INF] Executed action FastFood.Controllers.ErrorController.NotFoundPage (FastFood) in 21.1137ms
+2026-11-17 12:16:03.853 +02:00 [INF] Executed endpoint 'FastFood.Controllers.ErrorController.NotFoundPage (FastFood)'
+2026-11-17 12:16:03.853 +02:00 [INF] Executed ViewResult - view NotFound executed in 20.8065ms.
+2026-11-17 12:16:03.854 +02:00 [INF] Executed action FastFood.Controllers.ErrorController.NotFoundPage (FastFood) in 23.4803ms
+2026-11-17 12:16:03.854 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/apple-touch-icon.png - 404 null text/html; charset=utf-8 65.0882ms
+2026-11-17 12:16:03.853 +02:00 [INF] Executed endpoint 'FastFood.Controllers.ErrorController.NotFoundPage (FastFood)'
+2026-11-17 12:16:03.855 +02:00 [INF] Executed endpoint 'FastFood.Controllers.ErrorController.NotFoundPage (FastFood)'
+2026-11-17 12:16:03.856 +02:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5027/apple-touch-icon.png, Response status code: 404
+2026-11-17 12:16:03.856 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/apple-touch-icon-precomposed.png - 404 null text/html; charset=utf-8 74.9075ms
+2026-11-17 12:16:03.856 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/apple-touch-icon-precomposed.png - 404 null text/html; charset=utf-8 69.5779ms
+2026-11-17 12:16:03.856 +02:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5027/apple-touch-icon-precomposed.png, Response status code: 404
+2026-11-17 12:16:03.857 +02:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5027/apple-touch-icon-precomposed.png, Response status code: 404
+2026-11-17 12:16:04.000 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/apple-touch-icon.png - null null
+2026-11-17 12:16:04.007 +02:00 [INF] Executing endpoint 'FastFood.Controllers.ErrorController.NotFoundPage (FastFood)'
+2026-11-17 12:16:04.007 +02:00 [INF] Route matched with {action = "NotFoundPage", controller = "Error"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult NotFoundPage() on controller FastFood.Controllers.ErrorController (FastFood).
+2026-11-17 12:16:04.008 +02:00 [INF] Executing action method FastFood.Controllers.ErrorController.NotFoundPage (FastFood) - Validation state: "Valid"
+2026-11-17 12:16:04.008 +02:00 [INF] Executed action method FastFood.Controllers.ErrorController.NotFoundPage (FastFood), returned result Microsoft.AspNetCore.Mvc.ViewResult in 0.0303ms.
+2026-11-17 12:16:04.008 +02:00 [INF] Executing ViewResult, running view NotFound.
+2026-11-17 12:16:04.010 +02:00 [INF] Executed ViewResult - view NotFound executed in 1.8101ms.
+2026-11-17 12:16:04.011 +02:00 [INF] Executed action FastFood.Controllers.ErrorController.NotFoundPage (FastFood) in 3.3645ms
+2026-11-17 12:16:04.011 +02:00 [INF] Executed endpoint 'FastFood.Controllers.ErrorController.NotFoundPage (FastFood)'
+2026-11-17 12:16:04.012 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/apple-touch-icon.png - 404 null text/html; charset=utf-8 12.0808ms
+2026-11-17 12:16:04.013 +02:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5027/apple-touch-icon.png, Response status code: 404
+2026-11-17 12:16:04.112 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/favicon.ico - null null
+2026-11-17 12:16:04.113 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:04.115 +02:00 [INF] Sending file. Request path: 'favicon.ico'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/uo6710bf4f-{0}-61n19gt1b8-61n19gt1b8.gz'
+2026-11-17 12:16:04.115 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:04.115 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/favicon.ico - 200 5463 image/x-icon 3.1602ms
+2026-11-17 12:16:08.005 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/Account/Profile - null null
+2026-11-17 12:16:08.010 +02:00 [INF] Executing endpoint 'FastFood.Controllers.AccountController.Profile (FastFood)'
+2026-11-17 12:16:08.018 +02:00 [INF] Route matched with {action = "Profile", controller = "Account"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Profile() on controller FastFood.Controllers.AccountController (FastFood).
+2026-11-17 12:16:08.019 +02:00 [INF] Executing action method FastFood.Controllers.AccountController.Profile (FastFood) - Validation state: "Valid"
+2026-11-17 12:16:08.077 +02:00 [INF] Executed DbCommand (1ms) [Parameters=[@p='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."ConcurrencyStamp", a."Email", a."EmailConfirmed", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."ProfileImagePath", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."Id" = @p
+LIMIT 1
+2026-11-17 12:16:08.080 +02:00 [INF] Executed action method FastFood.Controllers.AccountController.Profile (FastFood), returned result Microsoft.AspNetCore.Mvc.ViewResult in 60.8615ms.
+2026-11-17 12:16:08.084 +02:00 [INF] Executing ViewResult, running view Profile.
+2026-11-17 12:16:08.134 +02:00 [INF] Executed ViewResult - view Profile executed in 50.8869ms.
+2026-11-17 12:16:08.135 +02:00 [INF] Executed action FastFood.Controllers.AccountController.Profile (FastFood) in 117.2837ms
+2026-11-17 12:16:08.136 +02:00 [INF] Executed endpoint 'FastFood.Controllers.AccountController.Profile (FastFood)'
+2026-11-17 12:16:08.136 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/Account/Profile - 200 null text/html; charset=utf-8 131.109ms
+2026-11-17 12:16:08.142 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/css/site.css?v=rB7hiNDooslS2WbMEo6xPb2U4dRE1iUF-q6CR49ZBHU - null null
+2026-11-17 12:16:08.142 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/uploads/profiles/9ba58ce902034eb4bc1c5d9f788fac4b.png - null null
+2026-11-17 12:16:08.143 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/FastFood.styles.css?v=dVvkF3wWEKRqSfyur-3945XRA67YDuR2J4JiSH1jMJE - null null
+2026-11-17 12:16:08.144 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/css/bootstrap.min.css - null null
+2026-11-17 12:16:08.144 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.144 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.144 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.144 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/jquery-validation/dist/jquery.validate.min.js - null null
+2026-11-17 12:16:08.145 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js - null null
+2026-11-17 12:16:08.146 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/ldpzc7vd7w-{0}-wfzlkdxyxw-wfzlkdxyxw.gz'
+2026-11-17 12:16:08.146 +02:00 [INF] Sending file. Request path: 'FastFood.styles.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/a5nbwxr6eq-{0}-xppds392xq-xppds392xq.gz'
+2026-11-17 12:16:08.146 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.147 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/FastFood.styles.css?v=dVvkF3wWEKRqSfyur-3945XRA67YDuR2J4JiSH1jMJE - 200 1093 text/css 3.6196ms
+2026-11-17 12:16:08.146 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.146 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.146 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.148 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/css/site.css?v=rB7hiNDooslS2WbMEo6xPb2U4dRE1iUF-q6CR49ZBHU - 200 4906 text/css 5.7927ms
+2026-11-17 12:16:08.148 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.148 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/js/site.js?v=y_Ngd8W21UpuCUhEqGbUKDEqFnNfTjAfb24GhJJGUyM - null null
+2026-11-17 12:16:08.149 +02:00 [INF] Sending file. Request path: 'lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/xqyz4f4qd1-{0}-4v8eqarkd7-4v8eqarkd7.gz'
+2026-11-17 12:16:08.149 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.151 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js - 200 5857 text/javascript 5.7919ms
+2026-11-17 12:16:08.152 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/css/bootstrap.min.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/whbfcacyek-{0}-46ein0sx1k-46ein0sx1k.gz'
+2026-11-17 12:16:08.149 +02:00 [INF] Sending file. Request path: 'lib/jquery-validation/dist/jquery.validate.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/n5jsnpt9tu-{0}-ag7o75518u-ag7o75518u.gz'
+2026-11-17 12:16:08.148 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/jquery/dist/jquery.min.js - null null
+2026-11-17 12:16:08.154 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.155 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/css/bootstrap.min.css - 200 232871 text/css 11.306ms
+2026-11-17 12:16:08.152 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.155 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.156 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/jquery-validation/dist/jquery.validate.min.js - 200 25341 text/javascript 12.2447ms
+2026-11-17 12:16:08.157 +02:00 [INF] Sending file. Request path: 'js/site.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/vtk48u8wjh-{0}-fr7q2aak1r-fr7q2aak1r.gz'
+2026-11-17 12:16:08.161 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-11-17 12:16:08.162 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.162 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/js/site.js?v=y_Ngd8W21UpuCUhEqGbUKDEqFnNfTjAfb24GhJJGUyM - 200 260 text/javascript 13.5257ms
+2026-11-17 12:16:08.163 +02:00 [INF] Sending file. Request path: 'uploads/profiles/9ba58ce902034eb4bc1c5d9f788fac4b.png'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/wwwroot/uploads/profiles/9ba58ce902034eb4bc1c5d9f788fac4b.png'
+2026-11-17 12:16:08.164 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.164 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/uploads/profiles/9ba58ce902034eb4bc1c5d9f788fac4b.png - 200 396561 image/png 21.7341ms
+2026-11-17 12:16:08.168 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.169 +02:00 [INF] Sending file. Request path: 'lib/jquery/dist/jquery.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/0eodddapis-{0}-o1o13a6vjx-o1o13a6vjx.gz'
+2026-11-17 12:16:08.170 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.170 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/jquery/dist/jquery.min.js - 200 87576 text/javascript 21.5996ms
+2026-11-17 12:16:08.202 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.203 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/7d1700s615-{0}-493y06b0oq-493y06b0oq.gz'
+2026-11-17 12:16:08.204 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:08.204 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 80764 text/javascript 42.8ms
+2026-11-17 12:16:11.670 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/Reports - null null
+2026-11-17 12:16:11.675 +02:00 [INF] Executing endpoint 'FastFood.Controllers.ReportsController.Index (FastFood)'
+2026-11-17 12:16:11.684 +02:00 [INF] Route matched with {action = "Index", controller = "Reports"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller FastFood.Controllers.ReportsController (FastFood).
+2026-11-17 12:16:11.687 +02:00 [INF] Executing action method FastFood.Controllers.ReportsController.Index (FastFood) - Validation state: "Valid"
+2026-11-17 12:16:11.754 +02:00 [INF] Executed DbCommand (12ms) [Parameters=[@since='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT o."Id", o."CreatedAt", s."Quantity", s."UnitPrice", s."Name", s."Id", s."Id0"
+FROM "Orders" AS o
+LEFT JOIN (
+    SELECT o0."Quantity", o0."UnitPrice", f."Name", o0."Id", f."Id" AS "Id0", o0."OrderId"
+    FROM "OrderItems" AS o0
+    INNER JOIN "FoodItems" AS f ON o0."FoodItemId" = f."Id"
+) AS s ON o."Id" = s."OrderId"
+WHERE o."Status" = 'Completed' AND o."CreatedAt" >= @since
+ORDER BY o."Id", s."Id"
+2026-11-17 12:16:11.760 +02:00 [INF] Executed action method FastFood.Controllers.ReportsController.Index (FastFood), returned result Microsoft.AspNetCore.Mvc.ViewResult in 73.4059ms.
+2026-11-17 12:16:11.761 +02:00 [INF] Executing ViewResult, running view Index.
+2026-11-17 12:16:11.771 +02:00 [INF] Executed ViewResult - view Index executed in 10.7597ms.
+2026-11-17 12:16:11.771 +02:00 [INF] Executed action FastFood.Controllers.ReportsController.Index (FastFood) in 85.6721ms
+2026-11-17 12:16:11.772 +02:00 [INF] Executed endpoint 'FastFood.Controllers.ReportsController.Index (FastFood)'
+2026-11-17 12:16:11.772 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/Reports - 200 null text/html; charset=utf-8 101.5058ms
+2026-11-17 12:16:11.804 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/css/site.css?v=rB7hiNDooslS2WbMEo6xPb2U4dRE1iUF-q6CR49ZBHU - null null
+2026-11-17 12:16:11.805 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/FastFood.styles.css?v=dVvkF3wWEKRqSfyur-3945XRA67YDuR2J4JiSH1jMJE - null null
+2026-11-17 12:16:11.806 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:11.806 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/jquery/dist/jquery.min.js - null null
+2026-11-17 12:16:11.806 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:11.806 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/js/site.js?v=y_Ngd8W21UpuCUhEqGbUKDEqFnNfTjAfb24GhJJGUyM - null null
+2026-11-17 12:16:11.807 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:11.807 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-11-17 12:16:11.807 +02:00 [INF] Sending file. Request path: 'FastFood.styles.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/a5nbwxr6eq-{0}-xppds392xq-xppds392xq.gz'
+2026-11-17 12:16:11.808 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:11.808 +02:00 [INF] Sending file. Request path: 'lib/jquery/dist/jquery.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/0eodddapis-{0}-o1o13a6vjx-o1o13a6vjx.gz'
+2026-11-17 12:16:11.808 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:11.807 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/ldpzc7vd7w-{0}-wfzlkdxyxw-wfzlkdxyxw.gz'
+2026-11-17 12:16:11.808 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/css/bootstrap.min.css - null null
+2026-11-17 12:16:11.808 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/FastFood.styles.css?v=dVvkF3wWEKRqSfyur-3945XRA67YDuR2J4JiSH1jMJE - 200 1093 text/css 2.8521ms
+2026-11-17 12:16:11.807 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:11.808 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:11.810 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/7d1700s615-{0}-493y06b0oq-493y06b0oq.gz'
+2026-11-17 12:16:11.810 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:11.809 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:11.810 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 80764 text/javascript 3.4032ms
+2026-11-17 12:16:11.810 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/jquery/dist/jquery.min.js - 200 87576 text/javascript 4.01ms
+2026-11-17 12:16:11.810 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:11.810 +02:00 [INF] Sending file. Request path: 'js/site.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/vtk48u8wjh-{0}-fr7q2aak1r-fr7q2aak1r.gz'
+2026-11-17 12:16:11.811 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/css/site.css?v=rB7hiNDooslS2WbMEo6xPb2U4dRE1iUF-q6CR49ZBHU - 200 4906 text/css 6.0302ms
+2026-11-17 12:16:11.812 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:11.812 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/js/site.js?v=y_Ngd8W21UpuCUhEqGbUKDEqFnNfTjAfb24GhJJGUyM - 200 260 text/javascript 5.7333ms
+2026-11-17 12:16:11.813 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/css/bootstrap.min.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/whbfcacyek-{0}-46ein0sx1k-46ein0sx1k.gz'
+2026-11-17 12:16:11.813 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:11.813 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/css/bootstrap.min.css - 200 232871 text/css 5.6967ms
+2026-11-17 12:16:13.004 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/Orders - null null
+2026-11-17 12:16:13.008 +02:00 [INF] Executing endpoint 'FastFood.Controllers.OrdersController.Index (FastFood)'
+2026-11-17 12:16:13.014 +02:00 [INF] Route matched with {action = "Index", controller = "Orders"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller FastFood.Controllers.OrdersController (FastFood).
+2026-11-17 12:16:13.015 +02:00 [INF] Executing action method FastFood.Controllers.OrdersController.Index (FastFood) - Validation state: "Valid"
+2026-11-17 12:16:13.073 +02:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT o."Id", o."CreatedAt", o."Status", o."UserId", a."Id", a."AccessFailedCount", a."ConcurrencyStamp", a."Email", a."EmailConfirmed", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."ProfileImagePath", a."SecurityStamp", a."TwoFactorEnabled", a."UserName", s."Id", s."FoodItemId", s."OrderId", s."Quantity", s."UnitPrice", s."Id0", s."Description", s."FoodTypeId", s."ImagePath", s."IsAvailable", s."Name", s."Price"
+FROM "Orders" AS o
+INNER JOIN "AspNetUsers" AS a ON o."UserId" = a."Id"
+LEFT JOIN (
+    SELECT o0."Id", o0."FoodItemId", o0."OrderId", o0."Quantity", o0."UnitPrice", f."Id" AS "Id0", f."Description", f."FoodTypeId", f."ImagePath", f."IsAvailable", f."Name", f."Price"
+    FROM "OrderItems" AS o0
+    INNER JOIN "FoodItems" AS f ON o0."FoodItemId" = f."Id"
+) AS s ON o."Id" = s."OrderId"
+ORDER BY o."CreatedAt" DESC, o."Id", a."Id", s."Id"
+2026-11-17 12:16:13.085 +02:00 [INF] Executed action method FastFood.Controllers.OrdersController.Index (FastFood), returned result Microsoft.AspNetCore.Mvc.ViewResult in 69.6211ms.
+2026-11-17 12:16:13.086 +02:00 [INF] Executing ViewResult, running view Index.
+2026-11-17 12:16:13.113 +02:00 [INF] Executed ViewResult - view Index executed in 27.8562ms.
+2026-11-17 12:16:13.113 +02:00 [INF] Executed action FastFood.Controllers.OrdersController.Index (FastFood) in 98.479ms
+2026-11-17 12:16:13.114 +02:00 [INF] Executed endpoint 'FastFood.Controllers.OrdersController.Index (FastFood)'
+2026-11-17 12:16:13.114 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/Orders - 200 null text/html; charset=utf-8 109.419ms
+2026-11-17 12:16:13.121 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/css/site.css?v=rB7hiNDooslS2WbMEo6xPb2U4dRE1iUF-q6CR49ZBHU - null null
+2026-11-17 12:16:13.122 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:13.122 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/FastFood.styles.css?v=dVvkF3wWEKRqSfyur-3945XRA67YDuR2J4JiSH1jMJE - null null
+2026-11-17 12:16:13.123 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/ldpzc7vd7w-{0}-wfzlkdxyxw-wfzlkdxyxw.gz'
+2026-11-17 12:16:13.123 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:13.123 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/css/site.css?v=rB7hiNDooslS2WbMEo6xPb2U4dRE1iUF-q6CR49ZBHU - 200 4906 text/css 1.3562ms
+2026-11-17 12:16:13.123 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:13.123 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/css/bootstrap.min.css - null null
+2026-11-17 12:16:13.123 +02:00 [INF] Sending file. Request path: 'FastFood.styles.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/a5nbwxr6eq-{0}-xppds392xq-xppds392xq.gz'
+2026-11-17 12:16:13.123 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:13.124 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/js/site.js?v=y_Ngd8W21UpuCUhEqGbUKDEqFnNfTjAfb24GhJJGUyM - null null
+2026-11-17 12:16:13.124 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:13.124 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/FastFood.styles.css?v=dVvkF3wWEKRqSfyur-3945XRA67YDuR2J4JiSH1jMJE - 200 1093 text/css 1.4337ms
+2026-11-17 12:16:13.124 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:13.124 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/jquery/dist/jquery.min.js - null null
+2026-11-17 12:16:13.125 +02:00 [INF] Sending file. Request path: 'js/site.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/vtk48u8wjh-{0}-fr7q2aak1r-fr7q2aak1r.gz'
+2026-11-17 12:16:13.125 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/css/bootstrap.min.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/whbfcacyek-{0}-46ein0sx1k-46ein0sx1k.gz'
+2026-11-17 12:16:13.125 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:13.125 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:13.125 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:13.125 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/js/site.js?v=y_Ngd8W21UpuCUhEqGbUKDEqFnNfTjAfb24GhJJGUyM - 200 260 text/javascript 1.8603ms
+2026-11-17 12:16:13.125 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-11-17 12:16:13.125 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/css/bootstrap.min.css - 200 232871 text/css 2.6075ms
+2026-11-17 12:16:13.127 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:13.126 +02:00 [INF] Sending file. Request path: 'lib/jquery/dist/jquery.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/0eodddapis-{0}-o1o13a6vjx-o1o13a6vjx.gz'
+2026-11-17 12:16:13.127 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:13.127 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/7d1700s615-{0}-493y06b0oq-493y06b0oq.gz'
+2026-11-17 12:16:13.128 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:13.128 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 80764 text/javascript 2.4546ms
+2026-11-17 12:16:13.128 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/jquery/dist/jquery.min.js - 200 87576 text/javascript 3.4044ms
+2026-11-17 12:16:13.999 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/FoodItems - null null
+2026-11-17 12:16:14.001 +02:00 [INF] Executing endpoint 'FastFood.Controllers.FoodItemsController.Index (FastFood)'
+2026-11-17 12:16:14.010 +02:00 [INF] Route matched with {action = "Index", controller = "FoodItems"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(System.String, System.Nullable`1[System.Int32], System.String, System.String, Int32) on controller FastFood.Controllers.FoodItemsController (FastFood).
+2026-11-17 12:16:14.014 +02:00 [INF] Executing action method FastFood.Controllers.FoodItemsController.Index (FastFood) - Validation state: "Valid"
+2026-11-17 12:16:14.044 +02:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "FoodItems" AS f
+2026-11-17 12:16:14.055 +02:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT f."Id", f."Description", f."FoodTypeId", f."ImagePath", f."IsAvailable", f."Name", f."Price"
+FROM "FoodItems" AS f
+ORDER BY f."Name"
+LIMIT @p0 OFFSET @p
+2026-11-17 12:16:14.055 +02:00 [INF] Executed action method FastFood.Controllers.FoodItemsController.Index (FastFood), returned result Microsoft.AspNetCore.Mvc.ViewResult in 40.9472ms.
+2026-11-17 12:16:14.056 +02:00 [INF] Executing ViewResult, running view Index.
+2026-11-17 12:16:14.091 +02:00 [INF] Executed ViewResult - view Index executed in 35.4533ms.
+2026-11-17 12:16:14.091 +02:00 [INF] Executed action FastFood.Controllers.FoodItemsController.Index (FastFood) in 81.0099ms
+2026-11-17 12:16:14.091 +02:00 [INF] Executed endpoint 'FastFood.Controllers.FoodItemsController.Index (FastFood)'
+2026-11-17 12:16:14.092 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/FoodItems - 200 null text/html; charset=utf-8 92.2205ms
+2026-11-17 12:16:14.099 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/css/bootstrap.min.css - null null
+2026-11-17 12:16:14.100 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:14.100 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/css/site.css?v=rB7hiNDooslS2WbMEo6xPb2U4dRE1iUF-q6CR49ZBHU - null null
+2026-11-17 12:16:14.101 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:14.101 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/ldpzc7vd7w-{0}-wfzlkdxyxw-wfzlkdxyxw.gz'
+2026-11-17 12:16:14.101 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/FastFood.styles.css?v=dVvkF3wWEKRqSfyur-3945XRA67YDuR2J4JiSH1jMJE - null null
+2026-11-17 12:16:14.101 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:14.101 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/css/bootstrap.min.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/whbfcacyek-{0}-46ein0sx1k-46ein0sx1k.gz'
+2026-11-17 12:16:14.102 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:14.102 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/css/bootstrap.min.css - 200 232871 text/css 2.7139ms
+2026-11-17 12:16:14.102 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:14.102 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/css/site.css?v=rB7hiNDooslS2WbMEo6xPb2U4dRE1iUF-q6CR49ZBHU - 200 4906 text/css 1.6919ms
+2026-11-17 12:16:14.102 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/jquery/dist/jquery.min.js - null null
+2026-11-17 12:16:14.102 +02:00 [INF] Sending file. Request path: 'FastFood.styles.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/a5nbwxr6eq-{0}-xppds392xq-xppds392xq.gz'
+2026-11-17 12:16:14.103 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:14.103 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:14.103 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/FastFood.styles.css?v=dVvkF3wWEKRqSfyur-3945XRA67YDuR2J4JiSH1jMJE - 200 1093 text/css 1.8799ms
+2026-11-17 12:16:14.103 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-11-17 12:16:14.103 +02:00 [INF] Sending file. Request path: 'lib/jquery/dist/jquery.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/0eodddapis-{0}-o1o13a6vjx-o1o13a6vjx.gz'
+2026-11-17 12:16:14.104 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:14.104 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/jquery/dist/jquery.min.js - 200 87576 text/javascript 1.5184ms
+2026-11-17 12:16:14.104 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:14.105 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/js/site.js?v=y_Ngd8W21UpuCUhEqGbUKDEqFnNfTjAfb24GhJJGUyM - null null
+2026-11-17 12:16:14.105 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/7d1700s615-{0}-493y06b0oq-493y06b0oq.gz'
+2026-11-17 12:16:14.105 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:14.105 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:14.105 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 80764 text/javascript 2.1071ms
+2026-11-17 12:16:14.106 +02:00 [INF] Sending file. Request path: 'js/site.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/vtk48u8wjh-{0}-fr7q2aak1r-fr7q2aak1r.gz'
+2026-11-17 12:16:14.106 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:14.106 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/js/site.js?v=y_Ngd8W21UpuCUhEqGbUKDEqFnNfTjAfb24GhJJGUyM - 200 260 text/javascript 1.4643ms
+2026-11-17 12:16:14.109 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/uploads/fooditems/1fe8599f3f114e9ca846b102f97fcf60.png - null null
+2026-11-17 12:16:14.111 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:14.117 +02:00 [INF] Sending file. Request path: 'uploads/fooditems/1fe8599f3f114e9ca846b102f97fcf60.png'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/wwwroot/uploads/fooditems/1fe8599f3f114e9ca846b102f97fcf60.png'
+2026-11-17 12:16:14.117 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:14.117 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/uploads/fooditems/1fe8599f3f114e9ca846b102f97fcf60.png - 200 1718178 image/png 8.049ms
+2026-11-17 12:16:15.651 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/Menu - null null
+2026-11-17 12:16:15.653 +02:00 [INF] Executing endpoint 'FastFood.Controllers.MenuController.Index (FastFood)'
+2026-11-17 12:16:15.659 +02:00 [INF] Route matched with {action = "Index", controller = "Menu"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(System.String, System.Nullable`1[System.Int32], System.String, System.String, Int32) on controller FastFood.Controllers.MenuController (FastFood).
+2026-11-17 12:16:15.660 +02:00 [INF] Executing action method FastFood.Controllers.MenuController.Index (FastFood) - Validation state: "Valid"
+2026-11-17 12:16:15.670 +02:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT f."Id", f."Name"
+FROM "FoodCategories" AS f
+ORDER BY f."Name"
+2026-11-17 12:16:15.680 +02:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "FoodItems" AS f
+WHERE f."IsAvailable"
+2026-11-17 12:16:15.688 +02:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT f."Id", f."Description", f."FoodTypeId", f."ImagePath", f."IsAvailable", f."Name", f."Price"
+FROM "FoodItems" AS f
+WHERE f."IsAvailable"
+ORDER BY f."Name"
+LIMIT @p0 OFFSET @p
+2026-11-17 12:16:15.688 +02:00 [INF] Executed action method FastFood.Controllers.MenuController.Index (FastFood), returned result Microsoft.AspNetCore.Mvc.ViewResult in 28.1811ms.
+2026-11-17 12:16:15.689 +02:00 [INF] Executing ViewResult, running view Index.
+2026-11-17 12:16:15.737 +02:00 [INF] Executed ViewResult - view Index executed in 48.1312ms.
+2026-11-17 12:16:15.737 +02:00 [INF] Executed action FastFood.Controllers.MenuController.Index (FastFood) in 77.487ms
+2026-11-17 12:16:15.737 +02:00 [INF] Executed endpoint 'FastFood.Controllers.MenuController.Index (FastFood)'
+2026-11-17 12:16:15.737 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/Menu - 200 null text/html; charset=utf-8 85.8351ms
+2026-11-17 12:16:15.743 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/css/site.css?v=rB7hiNDooslS2WbMEo6xPb2U4dRE1iUF-q6CR49ZBHU - null null
+2026-11-17 12:16:15.743 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/FastFood.styles.css?v=dVvkF3wWEKRqSfyur-3945XRA67YDuR2J4JiSH1jMJE - null null
+2026-11-17 12:16:15.744 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:15.744 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/css/bootstrap.min.css - null null
+2026-11-17 12:16:15.744 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:15.745 +02:00 [INF] Sending file. Request path: 'FastFood.styles.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/a5nbwxr6eq-{0}-xppds392xq-xppds392xq.gz'
+2026-11-17 12:16:15.745 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:15.745 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/FastFood.styles.css?v=dVvkF3wWEKRqSfyur-3945XRA67YDuR2J4JiSH1jMJE - 200 1093 text/css 1.4648ms
+2026-11-17 12:16:15.746 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/jquery/dist/jquery.min.js - null null
+2026-11-17 12:16:15.745 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:15.748 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/js/site.js?v=y_Ngd8W21UpuCUhEqGbUKDEqFnNfTjAfb24GhJJGUyM - null null
+2026-11-17 12:16:15.748 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:15.749 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:15.749 +02:00 [INF] Sending file. Request path: 'js/site.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/vtk48u8wjh-{0}-fr7q2aak1r-fr7q2aak1r.gz'
+2026-11-17 12:16:15.749 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:15.750 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/js/site.js?v=y_Ngd8W21UpuCUhEqGbUKDEqFnNfTjAfb24GhJJGUyM - 200 260 text/javascript 2.189ms
+2026-11-17 12:16:15.748 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/css/bootstrap.min.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/whbfcacyek-{0}-46ein0sx1k-46ein0sx1k.gz'
+2026-11-17 12:16:15.752 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:15.752 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/css/bootstrap.min.css - 200 232871 text/css 8.2401ms
+2026-11-17 12:16:15.745 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/ldpzc7vd7w-{0}-wfzlkdxyxw-wfzlkdxyxw.gz'
+2026-11-17 12:16:15.750 +02:00 [INF] Sending file. Request path: 'lib/jquery/dist/jquery.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/0eodddapis-{0}-o1o13a6vjx-o1o13a6vjx.gz'
+2026-11-17 12:16:15.755 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:15.758 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/css/site.css?v=rB7hiNDooslS2WbMEo6xPb2U4dRE1iUF-q6CR49ZBHU - 200 4906 text/css 14.8675ms
+2026-11-17 12:16:15.745 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-11-17 12:16:15.760 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:15.756 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:15.762 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/jquery/dist/jquery.min.js - 200 87576 text/javascript 15.072ms
+2026-11-17 12:16:15.763 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/7d1700s615-{0}-493y06b0oq-493y06b0oq.gz'
+2026-11-17 12:16:15.765 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:15.766 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 80764 text/javascript 20.5851ms
+2026-11-17 12:16:16.382 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/ - null null
+2026-11-17 12:16:16.384 +02:00 [INF] Executing endpoint 'FastFood.Controllers.HomeController.Index (FastFood)'
+2026-11-17 12:16:16.384 +02:00 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller FastFood.Controllers.HomeController (FastFood).
+2026-11-17 12:16:16.385 +02:00 [INF] Executing action method FastFood.Controllers.HomeController.Index (FastFood) - Validation state: "Valid"
+2026-11-17 12:16:16.385 +02:00 [INF] Executed action method FastFood.Controllers.HomeController.Index (FastFood), returned result Microsoft.AspNetCore.Mvc.ViewResult in 0.0273ms.
+2026-11-17 12:16:16.386 +02:00 [INF] Executing ViewResult, running view Index.
+2026-11-17 12:16:16.387 +02:00 [INF] Executed ViewResult - view Index executed in 1.5944ms.
+2026-11-17 12:16:16.388 +02:00 [INF] Executed action FastFood.Controllers.HomeController.Index (FastFood) in 3.3091ms
+2026-11-17 12:16:16.388 +02:00 [INF] Executed endpoint 'FastFood.Controllers.HomeController.Index (FastFood)'
+2026-11-17 12:16:16.388 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/ - 200 null text/html; charset=utf-8 5.935ms
+2026-11-17 12:16:16.399 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/css/bootstrap.min.css - null null
+2026-11-17 12:16:16.400 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:16.401 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/css/site.css?v=rB7hiNDooslS2WbMEo6xPb2U4dRE1iUF-q6CR49ZBHU - null null
+2026-11-17 12:16:16.403 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:16.403 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/css/bootstrap.min.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/whbfcacyek-{0}-46ein0sx1k-46ein0sx1k.gz'
+2026-11-17 12:16:16.404 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:16.404 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/ldpzc7vd7w-{0}-wfzlkdxyxw-wfzlkdxyxw.gz'
+2026-11-17 12:16:16.404 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/css/bootstrap.min.css - 200 232871 text/css 5.3499ms
+2026-11-17 12:16:16.404 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/jquery/dist/jquery.min.js - null null
+2026-11-17 12:16:16.405 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/js/site.js?v=y_Ngd8W21UpuCUhEqGbUKDEqFnNfTjAfb24GhJJGUyM - null null
+2026-11-17 12:16:16.406 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:16.404 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/FastFood.styles.css?v=dVvkF3wWEKRqSfyur-3945XRA67YDuR2J4JiSH1jMJE - null null
+2026-11-17 12:16:16.404 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:16.405 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-11-17 12:16:16.407 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:16.407 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/css/site.css?v=rB7hiNDooslS2WbMEo6xPb2U4dRE1iUF-q6CR49ZBHU - 200 4906 text/css 7.0188ms
+2026-11-17 12:16:16.406 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:16.409 +02:00 [INF] Sending file. Request path: 'FastFood.styles.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/a5nbwxr6eq-{0}-xppds392xq-xppds392xq.gz'
+2026-11-17 12:16:16.410 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:16.408 +02:00 [INF] Sending file. Request path: 'lib/jquery/dist/jquery.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/0eodddapis-{0}-o1o13a6vjx-o1o13a6vjx.gz'
+2026-11-17 12:16:16.411 +02:00 [INF] Sending file. Request path: 'js/site.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/vtk48u8wjh-{0}-fr7q2aak1r-fr7q2aak1r.gz'
+2026-11-17 12:16:16.411 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:16.408 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:16.411 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/FastFood.styles.css?v=dVvkF3wWEKRqSfyur-3945XRA67YDuR2J4JiSH1jMJE - 200 1093 text/css 6.3662ms
+2026-11-17 12:16:16.411 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/js/site.js?v=y_Ngd8W21UpuCUhEqGbUKDEqFnNfTjAfb24GhJJGUyM - 200 260 text/javascript 6.2835ms
+2026-11-17 12:16:16.413 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/7d1700s615-{0}-493y06b0oq-493y06b0oq.gz'
+2026-11-17 12:16:16.414 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:16.411 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:16.414 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/jquery/dist/jquery.min.js - 200 87576 text/javascript 9.9522ms
+2026-11-17 12:16:16.414 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 80764 text/javascript 9.3458ms
+2026-11-17 12:16:18.168 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/Menu - null null
+2026-11-17 12:16:18.169 +02:00 [INF] Executing endpoint 'FastFood.Controllers.MenuController.Index (FastFood)'
+2026-11-17 12:16:18.169 +02:00 [INF] Route matched with {action = "Index", controller = "Menu"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(System.String, System.Nullable`1[System.Int32], System.String, System.String, Int32) on controller FastFood.Controllers.MenuController (FastFood).
+2026-11-17 12:16:18.170 +02:00 [INF] Executing action method FastFood.Controllers.MenuController.Index (FastFood) - Validation state: "Valid"
+2026-11-17 12:16:18.174 +02:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT f."Id", f."Name"
+FROM "FoodCategories" AS f
+ORDER BY f."Name"
+2026-11-17 12:16:18.176 +02:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "FoodItems" AS f
+WHERE f."IsAvailable"
+2026-11-17 12:16:18.178 +02:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT f."Id", f."Description", f."FoodTypeId", f."ImagePath", f."IsAvailable", f."Name", f."Price"
+FROM "FoodItems" AS f
+WHERE f."IsAvailable"
+ORDER BY f."Name"
+LIMIT @p0 OFFSET @p
+2026-11-17 12:16:18.178 +02:00 [INF] Executed action method FastFood.Controllers.MenuController.Index (FastFood), returned result Microsoft.AspNetCore.Mvc.ViewResult in 7.4347ms.
+2026-11-17 12:16:18.178 +02:00 [INF] Executing ViewResult, running view Index.
+2026-11-17 12:16:18.180 +02:00 [INF] Executed ViewResult - view Index executed in 1.7704ms.
+2026-11-17 12:16:18.180 +02:00 [INF] Executed action FastFood.Controllers.MenuController.Index (FastFood) in 10.6761ms
+2026-11-17 12:16:18.180 +02:00 [INF] Executed endpoint 'FastFood.Controllers.MenuController.Index (FastFood)'
+2026-11-17 12:16:18.180 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/Menu - 200 null text/html; charset=utf-8 12.9234ms
+2026-11-17 12:16:18.186 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/FastFood.styles.css?v=dVvkF3wWEKRqSfyur-3945XRA67YDuR2J4JiSH1jMJE - null null
+2026-11-17 12:16:18.187 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/css/site.css?v=rB7hiNDooslS2WbMEo6xPb2U4dRE1iUF-q6CR49ZBHU - null null
+2026-11-17 12:16:18.187 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:18.187 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/css/bootstrap.min.css - null null
+2026-11-17 12:16:18.187 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:18.188 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:18.188 +02:00 [INF] Sending file. Request path: 'FastFood.styles.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/a5nbwxr6eq-{0}-xppds392xq-xppds392xq.gz'
+2026-11-17 12:16:18.188 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/js/site.js?v=y_Ngd8W21UpuCUhEqGbUKDEqFnNfTjAfb24GhJJGUyM - null null
+2026-11-17 12:16:18.188 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/ldpzc7vd7w-{0}-wfzlkdxyxw-wfzlkdxyxw.gz'
+2026-11-17 12:16:18.188 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:18.188 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-11-17 12:16:18.188 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:18.189 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/FastFood.styles.css?v=dVvkF3wWEKRqSfyur-3945XRA67YDuR2J4JiSH1jMJE - 200 1093 text/css 2.6073ms
+2026-11-17 12:16:18.188 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5027/lib/jquery/dist/jquery.min.js - null null
+2026-11-17 12:16:18.188 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/css/bootstrap.min.css'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/whbfcacyek-{0}-46ein0sx1k-46ein0sx1k.gz'
+2026-11-17 12:16:18.189 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:18.189 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:18.188 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/css/site.css?v=rB7hiNDooslS2WbMEo6xPb2U4dRE1iUF-q6CR49ZBHU - 200 4906 text/css 1.7457ms
+2026-11-17 12:16:18.189 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:18.189 +02:00 [INF] Sending file. Request path: 'js/site.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/vtk48u8wjh-{0}-fr7q2aak1r-fr7q2aak1r.gz'
+2026-11-17 12:16:18.190 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:18.190 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:18.190 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/7d1700s615-{0}-493y06b0oq-493y06b0oq.gz'
+2026-11-17 12:16:18.190 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/css/bootstrap.min.css - 200 232871 text/css 2.7415ms
+2026-11-17 12:16:18.190 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/js/site.js?v=y_Ngd8W21UpuCUhEqGbUKDEqFnNfTjAfb24GhJJGUyM - 200 260 text/javascript 2.4877ms
+2026-11-17 12:16:18.191 +02:00 [INF] Sending file. Request path: 'lib/jquery/dist/jquery.min.js'. Physical path: '/Users/rumenp/RiderProjects/claas/FastFood/FastFood/obj/Debug/net10.0/compressed/0eodddapis-{0}-o1o13a6vjx-o1o13a6vjx.gz'
+2026-11-17 12:16:18.191 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:18.191 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/jquery/dist/jquery.min.js - 200 87576 text/javascript 3.1614ms
+2026-11-17 12:16:18.190 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-11-17 12:16:18.191 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5027/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 80764 text/javascript 3.0408ms
+2026-11-17 12:16:27.222 +02:00 [INF] Application is shutting down...

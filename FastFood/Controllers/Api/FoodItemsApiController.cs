@@ -1,40 +1,39 @@
-using FastFood.Data;
+using FastFood.Services;
 using FastFoodMVC.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace FastFood.Controllers.Api;
 
-[ApiController, Route("api/fooditems"), Authorize(Roles = "Admin")]
-public class FoodItemsApiController(ApplicationDbContext context) : ControllerBase
+[ApiController, Route("api/fooditems")]
+public sealed class FoodItemsApiController(IFoodCatalogService catalog) : ControllerBase
 {
-    [HttpGet]
-    public async Task<ActionResult<IEnumerable<FoodItem>>> Get()
+    [HttpGet, AllowAnonymous]
+    public async Task<ActionResult<IEnumerable<FoodItem>>> Get(CancellationToken cancellationToken) =>
+        Ok(await catalog.GetAllAsync(availableOnly: !User.IsInRole("Admin"), cancellationToken));
+
+    [HttpGet("{id:int}"), AllowAnonymous]
+    public async Task<ActionResult<FoodItem>> Get(int id, CancellationToken cancellationToken) =>
+        await catalog.GetByIdAsync(id, cancellationToken) is { } item && (item.IsAvailable || User.IsInRole("Admin"))
+            ? Ok(item)
+            : NotFound();
+
+    [HttpPost, Authorize(Roles = "Admin")]
+    public async Task<ActionResult<FoodItem>> Post([FromBody] FoodItem item, CancellationToken cancellationToken)
     {
-        return Ok( await context.FoodItems.AsNoTracking().ToListAsync());
-    } //shte vurne task !!!
-    
-    [HttpGet("{id:int}")]
-    public async Task<ActionResult<FoodItem>> 
-        Get(int id) => await context.FoodItems.FindAsync(id) is { } item ? item : NotFound();
-    [HttpPost] 
-    public async Task<ActionResult<FoodItem>> Post(FoodItem item) 
-    { 
-        context.FoodItems.Add(item); 
-        await context.SaveChangesAsync(); 
-        return CreatedAtAction(nameof(Get), new { id = item.Id }, item); 
+        item.Id = 0;
+        await catalog.AddAsync(item, cancellationToken);
+        return CreatedAtAction(nameof(Get), new { id = item.Id }, item);
     }
-    [HttpPut("{id:int}")] 
-    public async Task<IActionResult> 
-        Put(int id, FoodItem item) { if (id != item.Id)
-        return BadRequest(); if (!await context.FoodItems.AnyAsync(f => f.Id == id))
-        return NotFound(); context.Entry(item).State = EntityState.Modified; 
-        await context.SaveChangesAsync(); return NoContent(); }
-    [HttpDelete("{id:int}")]
-    public async Task<IActionResult> 
-        Delete(int id) { var item = await context.FoodItems.FindAsync(id);
-        if (item is null) return NotFound(); 
-        context.FoodItems.Remove(item); 
-        await context.SaveChangesAsync(); return NoContent(); }
+
+    [HttpPut("{id:int}"), Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Put(int id, [FromBody] FoodItem item, CancellationToken cancellationToken)
+    {
+        if (id != item.Id) return BadRequest(new { error = "Id в адреса и тялото трябва да съвпадат." });
+        return await catalog.UpdateAsync(item, cancellationToken) ? NoContent() : NotFound();
+    }
+
+    [HttpDelete("{id:int}"), Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken) =>
+        await catalog.DeleteAsync(id, cancellationToken) ? NoContent() : NotFound();
 }
